@@ -8,7 +8,6 @@ imageio==2.37.0
 imageio-ffmpeg==0.4.9
 iopath
 joblib==1.5.1
-kaolin==0.17.0
 kiui==0.2.16
 kornia==0.8.1
 mediapipe==0.10.21

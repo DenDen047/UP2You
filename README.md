@@ -1,5 +1,5 @@
 <h2 align="center">
- 
+
   <a href="https://zcai0612.github.io/UP2You/">UP2You: Fast Reconstruction of Yourself from Unconstrained Photo Collections</a>
 </h2>
 
@@ -9,8 +9,8 @@ ICLR 2026
 
 <h5 align="center">
 
-[![arXiv](https://img.shields.io/badge/Arxiv-2510.06219-b31b1b.svg?logo=arXiv)](https://arxiv.org/abs/2509.24817) 
-[![Home Page](https://img.shields.io/badge/Project-Website-C27185.svg)](https://zcai0612.github.io/UP2You/) 
+[![arXiv](https://img.shields.io/badge/Arxiv-2510.06219-b31b1b.svg?logo=arXiv)](https://arxiv.org/abs/2509.24817)
+[![Home Page](https://img.shields.io/badge/Project-Website-C27185.svg)](https://zcai0612.github.io/UP2You/)
 [![X](https://img.shields.io/badge/@Zeyu%20Cai-black?logo=X)](https://x.com/ZeyuCai111168)
 
 [Zeyu Cai](https://zcai0612.github.io/),
@@ -44,6 +44,16 @@ cd UP2You
 ```
 
 2. Create the environment.
+```bash
+uv python pin 3.11
+uv venv
+source .venv/bin/activate
+uv init
+uv add torch==2.4.1 torchvision==0.19.1 torchaudio==2.4.1
+uv add kaolin==0.17.0 -f https://nvidia-kaolin.s3.us-east-2.amazonaws.com/torch-2.4.1_cu121.html
+uv add -r requirements.txt
+```
+
 ```bash
 conda create -n up2you python=3.10
 conda activate up2you
@@ -89,7 +99,7 @@ python inference_low_gpu.py \
 
 or you can just use `run.sh`:
 ```bash
-bash run.sh 
+bash run.sh
 ```
 
 Here we provide an example, where `examples` is the folder of unconstrained photos and `outputs` is the output directory of generated results.

@@ -1,0 +1,44 @@
+{
+  "name": "Docker-Python",
+  "dockerComposeFile": [
+    "../compose.yml",
+    "compose.extend.yml"
+  ],
+  "service": "dev",
+  "workspaceFolder": "/home/user/work",
+  "settings": {
+    "editor.tabSize": 4,
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "terminal.integrated.shell.linux": "/bin/bash",
+    "python.pythonPath": "/usr/local/bin/python",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": true
+    },
+    "python.formatting.provider": "black",
+    "python.linting.pylintEnabled": true,
+    "python.linting.pylintArgs": [
+      "--load-plugins",
+    ]
+  },
+  "extensions": [
+    "ms-python.python",
+    "dbaeumer.vscode-eslint",
+    "lfs.vscode-emacs-friendly",
+    "ms-python.vscode-pylance",
+    "ms-toolsai.jupyter",
+    "ms-vscode-remote.remote-containers",
+    "ms-azuretools.vscode-docker",
+    "MS-CEINTL.vscode-language-pack-ja",
+    "ms-toolsai.jupyter-keymap",
+    "yzhang.markdown-all-in-one",
+    "shd101wyy.markdown-preview-enhanced",
+    "KevinRose.vsc-python-indent",
+    "donjayamanne.githistory",
+    "eamodio.gitlens",
+    "ms-python.pylint",
+    "njpwerner.autodocstring"
+  ],
+  "shutdownAction": "stopCompose"
+}

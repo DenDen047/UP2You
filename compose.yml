@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  dev:
+    build: .
+    image: scratch:latest
+    volumes:
+      - ./:/home/user/work/:rw
+      - /mnt:/mnt:rw
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+    command: >
+      bash -c " source /home/user/work/entrypoint.sh && /bin/bash "
+    environment:
+      - USER_ID=1000
+      - GROUP_ID=1000
+      - DISPLAY=$DISPLAY
+    shm_size: '32gb'
+    stdin_open: true
+    tty: true
+    gpus: all
