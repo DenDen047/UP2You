@@ -21,14 +21,14 @@ RUN adduser --disabled-password --gecos '' $USER_NAME \
 USER $USER_NAME
 WORKDIR /home/$USER_NAME
 RUN sudo apt install -y libxrandr2 libxrandr2 libxss1 \
-    		   libxcursor1 libxcomposite1 libasound2 libxi6 libxtst6 \
-  && sudo wget -P /opt https://repo.anaconda.com/archive/Anaconda3-2023.07-2-Linux-x86_64.sh \
+    		   libxcursor1 libxcomposite1 libasound2 libxi6 libxtst6
+RUN sudo wget -P /opt https://repo.anaconda.com/archive/Anaconda3-2023.07-2-Linux-x86_64.sh \
   && sudo bash /opt/Anaconda3-2023.07-2-Linux-x86_64.sh -b -p /opt/anaconda3 \
   && sudo rm /opt/Anaconda3-2023.07-2-Linux-x86_64.sh \
-  && echo "export PATH=$PATH:/opt/anaconda3/bin" >> ~/.bashrc \
-  && . ~/.bashrc \
-  && export PATH=$PATH:/opt/anaconda3/bin \
-  && conda init
+  && sudo chown -R $USER_NAME:$USER_NAME /opt/anaconda3
+ENV PATH=/opt/anaconda3/bin:$PATH
+RUN conda init bash
+RUN conda update -n base -c defaults conda -y
 
 # # download
 # RUN export PATH=$PATH:/opt/anaconda3/bin \

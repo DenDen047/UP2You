@@ -1,8 +1,7 @@
-version: '3.8'
 services:
   dev:
     build: .
-    image: scratch:latest
+    image: denden047/up2you:latest
     volumes:
       - ./:/home/user/work/:rw
       - /mnt:/mnt:rw
