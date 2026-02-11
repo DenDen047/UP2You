@@ -28,7 +28,6 @@ smplx==0.1.28
 tensorboardx==2.6.4
 termcolor
 timm
-torch_scatter==2.1.2
 tqdm==4.65.0
 transformers==4.46.2
 trimesh==4.6.12
@@ -36,4 +35,3 @@ triton==3.0.0
 vedo==2025.5.4
 xatlas==0.0.10
 yacs==0.1.8
-git+https://github.com/NVlabs/nvdiffrast.git

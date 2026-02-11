@@ -50,12 +50,13 @@ uv venv
 source .venv/bin/activate
 uv init
 uv add torch==2.4.1 torchvision==0.19.1 torchaudio==2.4.1
-uv add kaolin==0.17.0 -f https://nvidia-kaolin.s3.us-east-2.amazonaws.com/torch-2.4.1_cu121.html
+uv add kaolin==0.17.0 -f https://nvidia-kaolin.s3.us-east-2.amazonaws.com/torch-2.4.1_cu118.html
 uv add -r requirements.txt
 ```
 
 ```bash
-conda create -n up2you python=3.10
+# conda create -n up2you -c conda-forge python=3.10
+conda create -n up2you -c conda-forge cpython=3.10 -y
 conda activate up2you
 
 # torch
@@ -63,11 +64,12 @@ pip install torch==2.4.1 torchvision==0.19.1 torchaudio==2.4.1 --index-url https
 
 # kaolin
 pip install kaolin==0.17.0 -f https://nvidia-kaolin.s3.us-east-2.amazonaws.com/torch-2.4.1_cu118.html
-
+pip install --no-build-isolation git+https://github.com/NVlabs/nvdiffrast.git
+pip install torch-scatter -f https://data.pyg.org/whl/torch-2.4.1+cu118.html
 pip install -r requirements.txt
 
 # https://github.com/cnr-isti-vclab/meshlab/issues/1461
-conda install -y libffi==3.3
+conda install -y -c conda-forge "libffi>=3.3"
 
 # install pytorch3d, download from conda
 wget https://anaconda.org/pytorch3d/pytorch3d/0.7.8/download/linux-64/pytorch3d-0.7.8-py310_cu118_pyt241.tar.bz2
@@ -91,10 +93,10 @@ rm -rf ./src
 To run the inference pipeline, you can use the following command:
 ```bash
 python inference_low_gpu.py \
-    --base_model_path stabilityai/stable-diffusion-2-1-base  \
+    --base_model_path Manojb/stable-diffusion-2-1-base  \
     --segment_model_name ZhengPeng7/BiRefNet \
     --data_dir examples \
-    --output_dir outputs \
+    --output_dir outputs
 ```
 
 or you can just use `run.sh`:
