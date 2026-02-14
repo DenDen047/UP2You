@@ -1,16 +1,24 @@
 services:
   dev:
-    build: .
-    image: denden047/up2you:latest
+    build:
+      context: .
+      args:
+        CONDA_ENV_NAME: up2you
+        PYTHON_VERSION: "3.10"
+        PYTORCH3D_TARBALL_URL: https://anaconda.org/pytorch3d/pytorch3d/0.7.8/download/linux-64/pytorch3d-0.7.8-py310_cu118_pyt241.tar.bz2
+        TORCH_CUDA_ARCH_LIST: "8.6"
+    image: denden047/up2you:cu118
+    working_dir: /workspace/up2you
     volumes:
-      - ./:/home/user/work/:rw
+      - ./:/workspace/up2you:rw
       - /mnt:/mnt:rw
       - /tmp/.X11-unix:/tmp/.X11-unix:ro
     command: >
-      bash -c " source /home/user/work/entrypoint.sh && /bin/bash "
+      bash -lc "source /workspace/up2you/entrypoint.sh && exec /bin/bash"
     environment:
       - USER_ID=1000
       - GROUP_ID=1000
+      - USER_NAME=user
       - DISPLAY=$DISPLAY
     shm_size: '32gb'
     stdin_open: true

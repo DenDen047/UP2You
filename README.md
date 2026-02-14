@@ -55,7 +55,6 @@ uv add -r requirements.txt
 ```
 
 ```bash
-# conda create -n up2you -c conda-forge python=3.10
 conda create -n up2you -c conda-forge cpython=3.10 -y
 conda activate up2you
 

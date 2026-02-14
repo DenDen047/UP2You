@@ -5,7 +5,7 @@
     "compose.extend.yml"
   ],
   "service": "dev",
-  "workspaceFolder": "/home/user/work",
+  "workspaceFolder": "/workspace/up2you",
   "settings": {
     "editor.tabSize": 4,
     "files.insertFinalNewline": true,
