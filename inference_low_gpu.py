@@ -88,7 +88,7 @@ def preprocess_ref_imgs(
         ref_alpha_tensor_list.append(ref_alpha_tensor)
     ref_img_tensor = torch.stack(ref_img_tensor_list)
     ref_alpha_tensor = torch.stack(ref_alpha_tensor_list)
-    
+
     return ref_img_tensor.permute(0, 3, 1, 2).to(device), ref_alpha_tensor.to(device)
 
 def stage1_feature_extraction(
@@ -136,12 +136,12 @@ def stage2_pose_generation(
     apose_renderer = AposeRenderer(
         device=device,
     )
-    
+
     target_poses, _, smplx_v, smplx_f = apose_renderer(betas.reshape(1, 10), height=768, width=768, return_mesh=True)
-    
+
     del apose_renderer
     clear_gpu_memory()
-    
+
     return target_poses, smplx_v, smplx_f
 
 def stage3_weight_map_generation(
@@ -175,7 +175,7 @@ def stage3_weight_map_generation(
         Nv=6
     )
     ref_alphas = rearrange(ref_alphas, "(B Nr) H W -> B Nr H W", B=1)
-    
+
     with torch.no_grad():
         weight_maps = feature_aggregator(
             target_pose_imgs=target_pose_imgs,
@@ -353,7 +353,7 @@ def infer_in_the_wild_low_gpu(
     seg_model.to(device)
 
     ref_rgbs, ref_alphas = preprocess_ref_imgs(ref_img_dir, seg_model, device, output_ref_imgs_dir)
-    
+
     del seg_model
     clear_gpu_memory()
 
@@ -364,7 +364,7 @@ def infer_in_the_wild_low_gpu(
 
     print("Stage 2: Pose Generation")
     target_poses, smplx_v, smplx_f = stage2_pose_generation(betas, device)
-    
+
     save_image(ref_rgbs, os.path.join(output_dir, "ref_rgbs.png"))
     save_image(target_poses, os.path.join(output_dir, "target_pose.png"))
     smplx_mesh_path = os.path.join(pred_meshes_output_dir, "smplx_mesh.obj")
@@ -377,9 +377,9 @@ def infer_in_the_wild_low_gpu(
 
     ref_alphas = rearrange(ref_alphas, "(B Nr) H W -> B Nr H W", B=1)
     weight_maps_heatmap = weight_map_to_heatmap(
-        weight_maps, 
+        weight_maps,
         ref_alphas,
-        colormap="jet", 
+        colormap="jet",
         normalize=True,
         temperature=1.0,
         return_tensor=True

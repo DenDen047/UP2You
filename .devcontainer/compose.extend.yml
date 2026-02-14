@@ -1,0 +1,4 @@
+services:
+  dev:
+    environment:
+      - HOME=/home/user
