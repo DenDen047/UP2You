@@ -226,3 +226,4 @@ pyrightconfig.json
 data/**
 human_models/**
 pretrained_models/**
+outputs/**
